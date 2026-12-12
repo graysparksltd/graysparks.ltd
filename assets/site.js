@@ -1,15 +1,24 @@
-// GraySparks Ltd. site: colour flow on scroll, photo viewer, current-project video, and the photo quote form.
+// GraySparks Ltd. site: pages and their tones, photo viewer, current-project video, and the photo quote form.
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Colour flow: the page takes the tone of the section that fills the middle of the screen.
-  const toned = [...document.querySelectorAll('main [data-tone], .foot')];
-  if ('IntersectionObserver' in window && CSS.supports('color', 'var(--x)')) {
-    document.documentElement.classList.add('flow');
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) document.body.dataset.tone = e.target.dataset.tone;
+  // 1. Pages: the top bar and page list take the tone of the page in view, the list marks it,
+  //    and each page's content rises into place once, the first time it arrives.
+  const pages = [...document.querySelectorAll('main .page')];
+  const rail = [...document.querySelectorAll('.rail a')];
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    pages.forEach(p => p.querySelectorAll('.r').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 6))));
+    const tone = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      document.body.dataset.tone = e.target.dataset.tone;
+      rail.forEach(a => a.dataset.for === e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     }), { rootMargin: '-45% 0px -54% 0px' });
-    toned.forEach(s => io.observe(s));
+    pages.forEach(p => tone.observe(p));
+    const show = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); show.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    pages.forEach(p => show.observe(p));
   }
 
   // 2. Photo viewer for the work gallery.
