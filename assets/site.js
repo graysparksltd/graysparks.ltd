@@ -28,10 +28,10 @@
   const viewer = document.getElementById('viewer');
   document.querySelectorAll('.gallery .pic').forEach(b => b.addEventListener('click', () => {
     if (!viewer.showModal) return;
-    const img = b.querySelector('img'), cap = b.parentElement.querySelector('figcaption b');
+    const img = b.querySelector('img'), cap = b.parentElement.querySelector('figcaption');
     viewer.querySelector('img').src = img.dataset.full || img.src;
     viewer.querySelector('img').alt = img.alt;
-    viewer.querySelector('p').textContent = cap ? cap.textContent : '';
+    viewer.querySelector('p').textContent = cap ? [...cap.children].map(n => n.textContent).join('. ') : '';
     viewer.showModal();
   }));
   viewer.querySelector('.close').addEventListener('click', () => viewer.close());

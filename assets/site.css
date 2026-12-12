@@ -158,3 +158,17 @@ blockquote footer{margin-top:16px;color:var(--mut);font-size:.93rem}
 .pairs{display:grid;gap:36px;margin:clamp(40px,5vw,64px) 0}
 @media (min-width:760px){.pairs{grid-template-columns:1fr 1fr;gap:24px}}
 .ba-tall .ba-frame{aspect-ratio:3/4}
+
+/* Collage: each row fills the width and every photo keeps its own shape. */
+.collage{--h:150px;display:flex;flex-wrap:wrap;gap:8px}
+.collage::after{content:"";flex-grow:999}
+.collage figure{position:relative;margin:0;min-width:0;flex-grow:calc(var(--a) * 100);flex-basis:calc(var(--a) * var(--h))}
+.collage .pic{height:100%;border-radius:3px}
+.collage .pic img{width:100%;height:100%;object-fit:cover}
+.collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 14px;border-radius:0 0 3px 3px;background:linear-gradient(transparent,rgba(10,10,9,.82));color:#F1EEE7;font-size:.9rem;line-height:1.35;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease}
+.collage figcaption b{display:block;font:400 1.2rem/1.15 var(--serif);margin-bottom:2px}
+.collage figcaption span{color:rgba(241,238,231,.8)}
+@media (min-width:760px){.collage{--h:220px;gap:10px}}
+@media (min-width:1100px){.collage{--h:280px}}
+@media (hover:hover){.collage figure:hover figcaption,.collage figure:focus-within figcaption{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.collage figcaption{transition:none}}
