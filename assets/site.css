@@ -179,3 +179,11 @@ blockquote footer{margin-top:16px;color:var(--mut);font-size:.93rem}
 .hero h1{max-width:16ch}
 @media (max-width:350px){.phone{font-size:.74rem;padding:6px 8px}.brand span{font-size:.88rem}.brand .mark{width:22px;height:22px}.top-in{gap:8px}}
 .reviews .head p.rating{margin:.7rem 0 0;font-size:1.15rem;opacity:.95}
+.steps{list-style:none;counter-reset:s;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:62rem;border-top:1px solid var(--line);padding-top:20px}
+.steps li{counter-increment:s;font-size:.95rem;line-height:1.4;opacity:.92}
+.steps li::before{content:counter(s);display:block;font-family:var(--serif,Georgia),serif;font-size:1.6rem;line-height:1;margin-bottom:8px}
+.steps b{display:block;font-weight:600;margin-bottom:2px}
+@media (max-width:720px){.steps{grid-template-columns:1fr 1fr;gap:16px 18px}}
+.hero h1{max-width:none;font-size:clamp(2.9rem,7.4vw,7.2rem)}
+@media (min-width:960px){.hero h1{font-size:clamp(3.4rem,min(7.4vw,13svh),7.2rem)}}
+@media (max-width:520px){.hero h1 br{display:none}}
