@@ -34,7 +34,7 @@ p{margin:0}
 .top nav{margin-left:auto;display:flex;gap:26px}
 .top nav a,.phone{text-decoration:none;font-size:.97rem}
 .top nav a:hover,.phone:hover{text-decoration:underline;text-underline-offset:4px}
-.phone{font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:6px}
+.phone{font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
 @media (max-width:720px){.top nav{display:none}.phone{margin-left:auto}}
 
 /* Bands */
@@ -56,7 +56,7 @@ p{margin:0}
 .hero-in{display:grid;gap:clamp(32px,5vw,64px);align-items:center}
 @media (min-width:960px){
   .hero{min-height:calc(100svh - var(--top));display:flex;align-items:center}
-  .hero-in{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+  .hero-in{grid-template-columns:minmax(0,1fr)}
   .hero .ba{width:min(100%,calc((100svh - var(--top) - 150px) * 4 / 3));justify-self:end}
   .hero h1{font-size:clamp(2.75rem,min(5.6vw,9.5svh),5rem)}
 }
@@ -172,3 +172,9 @@ blockquote footer{margin-top:16px;color:var(--mut);font-size:.93rem}
 @media (min-width:1100px){.collage{--h:280px}}
 @media (hover:hover){.collage figure:hover figcaption,.collage figure:focus-within figcaption{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.collage figcaption{transition:none}}
+
+/* Phone number always on one line, however narrow the phone. */
+.reach a[href^="tel:"]{white-space:nowrap}
+@media (max-width:420px){.phone{font-size:clamp(.78rem,3.9vw,.95rem);padding:7px 10px}.brand span{font-size:clamp(.95rem,4.6vw,1.15rem)}}
+.hero h1{max-width:16ch}
+@media (max-width:350px){.phone{font-size:.74rem;padding:6px 8px}.brand span{font-size:.88rem}.brand .mark{width:22px;height:22px}.top-in{gap:8px}}
