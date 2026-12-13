@@ -51,22 +51,22 @@
   });
   const text = () => {
     const f = new FormData(form);
-    return ['Quote request for GraySparks Ltd.', 'Name: ' + f.get('name'), f.get('area') ? 'Postcode: ' + f.get('area') : '', '', f.get('details')]
+    return ['Message for GraySparks Ltd.', 'Name: ' + f.get('name'), f.get('area') ? 'Postcode: ' + f.get('area') : '', '', f.get('details')]
       .filter((l, i) => l !== '' || i === 3).join('\n');
   };
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const fs = files();
     if (fs.length && navigator.canShare && navigator.canShare({ files: fs })) {
-      try { await navigator.share({ files: fs, text: text(), title: 'Quote request' }); note.textContent = 'Thank you. We will be in touch with a price range.'; return; }
+      try { await navigator.share({ files: fs, text: text(), title: 'Message for GraySparks' }); note.textContent = 'Thank you. We will be in touch with a price range.'; return; }
       catch (err) { if (err.name === 'AbortError') return; }
     }
     window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text()), '_blank', 'noopener');
-    note.textContent = fs.length ? 'WhatsApp has opened with your details. Attach your photos there, then send.' : 'WhatsApp has opened with your details. Add a few photos there, then send.';
+    note.textContent = fs.length ? 'WhatsApp has opened with your details. Attach your photos there, then send.' : 'WhatsApp has opened with your message. Add photos there if you have any, then send.';
   });
   document.getElementById('by-email').addEventListener('click', () => {
     if (!form.reportValidity()) return;
-    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(text());
-    note.textContent = 'Your email app has opened with your details. Attach your photos there, then send.';
+    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Message for GraySparks') + '&body=' + encodeURIComponent(text());
+    note.textContent = 'Your email app has opened with your message. Attach any photos there, then send.';
   });
 })();
