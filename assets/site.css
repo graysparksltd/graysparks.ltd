@@ -178,3 +178,4 @@ blockquote footer{margin-top:16px;color:var(--mut);font-size:.93rem}
 @media (max-width:420px){.phone{font-size:clamp(.78rem,3.9vw,.95rem);padding:7px 10px}.brand span{font-size:clamp(.95rem,4.6vw,1.15rem)}}
 .hero h1{max-width:16ch}
 @media (max-width:350px){.phone{font-size:.74rem;padding:6px 8px}.brand span{font-size:.88rem}.brand .mark{width:22px;height:22px}.top-in{gap:8px}}
+.reviews .head p.rating{margin:.7rem 0 0;font-size:1.15rem;opacity:.95}
