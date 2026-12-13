@@ -11,7 +11,25 @@
       const r = b.getBoundingClientRect();
       if (r.top <= y && r.bottom > y) { if (document.body.dataset.tone !== b.dataset.tone) document.body.dataset.tone = b.dataset.tone; break; }
     }
+    // The corner button names the next section, or takes you back to the top from the last one.
+    if (go) {
+      const main = [...document.querySelectorAll('main .band')];
+      const next = main.find(b => b.getBoundingClientRect().top > y + 4);
+      const end = !next || innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const label = end ? 'Back to the top' : next.dataset.label;
+      const href = end ? '#top' : '#' + next.id;
+      if (go.getAttribute('href') !== href) { go.setAttribute('href', href); go.firstElementChild.textContent = label; go.classList.toggle('up', end); }
+    }
   };
+  const go = document.getElementById('go-next');
+  if (go) go.addEventListener('click', e => {
+    const t = document.querySelector(go.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    const top = go.classList.contains('up') ? 0 : t.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) + 1;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
+  });
   const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
