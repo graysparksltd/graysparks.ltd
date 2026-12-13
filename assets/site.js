@@ -1,13 +1,24 @@
 // GraySparks Ltd. site: band tones, before and after, photo viewer, and the photo quote form.
 (function () {
-  // 1. The top bar takes the tone of the band in view; each band fades in once.
+  // 1. The top bar always matches the band directly under it: checked on every scroll and resize, switched instantly.
   const bands = [...document.querySelectorAll('main .band, .foot')];
+  const bar = document.querySelector('.top');
+  let ticking = false;
+  const sync = () => {
+    ticking = false;
+    const y = (bar ? bar.getBoundingClientRect().bottom : 0) + 1;
+    for (const b of bands) {
+      const r = b.getBoundingClientRect();
+      if (r.top <= y && r.bottom > y) { if (document.body.dataset.tone !== b.dataset.tone) document.body.dataset.tone = b.dataset.tone; break; }
+    }
+  };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  addEventListener('hashchange', ask);
+  sync();
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('js');
-    const tone = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) document.body.dataset.tone = e.target.dataset.tone;
-    }), { rootMargin: '-8% 0px -90% 0px' });
-    bands.forEach(b => tone.observe(b));
     const show = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); show.unobserve(e.target); }
     }), { rootMargin: '0px 0px -6% 0px' });
